@@ -2,7 +2,7 @@
 // Provides offline support and full PWA installability.
 // Bump CACHE_VERSION whenever you update index.html to force clients to refresh.
 
-const CACHE_VERSION = 'kp2-v2';
+const CACHE_VERSION = 'kp2-v4';
 const APP_SHELL = [
   './',
   './index.html',
