@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KP2 Report">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151d2c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#5a4148" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2f2226" media="(prefers-color-scheme: dark)">
 <title>KP2 Sales Report</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
@@ -18,19 +18,23 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 :root{
   color-scheme:light dark;
-  --bg:#f3f5f9;--card:#ffffff;--ink:#162033;--sub:#4b5870;--muted:#7d899d;--line:#e5e9f0;
-  --field:#ffffff;--field-line:#d3d9e4;
-  --primary:#1f3f7a;--on-primary:#ffffff;--tint:#e9f0fc;--tint-ink:#1f3f7a;
-  --ok:#0e7a53;--ok-bg:#e6f5ee;--err:#b3261e;--err-bg:#fdeceb;--wa:#1c9e55;
-  --accent:#1f3f7a;
-  --shadow:0 1px 2px rgba(22,32,51,.06);
+  --bg:#f6f2f1;--card:#ffffff;--ink:#2e2225;--sub:#5f4f4b;--muted:#85766f;--line:#ebe4de;
+  --field:#ffffff;--field-line:#d9cec7;
+  --primary:#0a8537;--on-primary:#ffffff;--tint:#e6f4ea;--tint-ink:#086a2c;
+  --btint:#f3ecec;--bink:#5a4148;
+  --hdr-bg:#5a4148;--hdr-ink:#ffffff;--hdr-sub:#e8dadd;--hdr-line:#0fa646;
+  --ok:#0a7a35;--ok-bg:#e6f4ea;--err:#b3261e;--err-bg:#fdeceb;--wa:#1fa855;
+  --accent:#0a8537;
+  --shadow:0 1px 2px rgba(46,33,31,.07);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0d131f;--card:#151d2c;--ink:#eaf0fa;--sub:#b3bed0;--muted:#8693a8;--line:#243049;
-  --field:#0f1624;--field-line:#2c3a55;
-  --primary:#3d6bd6;--on-primary:#ffffff;--tint:#1a2a4a;--tint-ink:#a9c2f7;
-  --ok:#4cc38a;--ok-bg:#12291f;--err:#f28b82;--err-bg:#2f1716;--wa:#1c9e55;
-  --accent:#3d6bd6;--shadow:none;
+  --bg:#1a1413;--card:#251c1a;--ink:#f3eae6;--sub:#cbbab3;--muted:#9b8b84;--line:#3a2e2b;
+  --field:#1b1412;--field-line:#4a3b37;
+  --primary:#1a8a44;--on-primary:#ffffff;--tint:#1c3326;--tint-ink:#86dca6;
+  --btint:#33261f;--bink:#e6ced3;
+  --hdr-bg:#2f2226;--hdr-ink:#ffffff;--hdr-sub:#cbbab3;--hdr-line:#0fa646;
+  --ok:#5fd18a;--ok-bg:#16301f;--err:#f28b82;--err-bg:#331a18;--wa:#1fa855;
+  --accent:#1a8a44;--shadow:none;
 }}
 html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.4;min-height:100vh;overscroll-behavior:none;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
@@ -38,11 +42,11 @@ button{font-family:inherit;}
 button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
 
 /* App bar */
-.hdr{position:sticky;top:0;z-index:99;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;}
+.hdr{position:sticky;top:0;z-index:99;background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:3px solid var(--hdr-line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;}
 .hdr-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;}
-.hdr-logo{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:block;}
+.hdr-logo{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18);}
 .hdr h1{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2;}
-.hdr-sub{font-size:12.5px;color:var(--muted);}
+.hdr-sub{font-size:12.5px;color:var(--hdr-sub);}
 
 .wrap{padding:16px 14px 8px;max-width:520px;margin:0 auto;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
@@ -54,10 +58,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outlin
 .sec-between{justify-content:space-between;align-items:flex-start;}
 .sec-l{display:flex;align-items:center;gap:10px;min-width:0;}
 .sec-actions{display:flex;gap:6px;flex-shrink:0;}
-.ic{width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--tint-ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ic{width:32px;height:32px;border-radius:10px;background:var(--btint);color:var(--bink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
 .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
 .cal{width:32px;height:32px;border-radius:9px;overflow:hidden;display:inline-flex;flex-direction:column;border:1px solid var(--field-line);background:var(--card);flex-shrink:0;line-height:1;}
-.cal-mon{background:var(--primary);color:var(--on-primary);font-size:8px;font-weight:700;text-align:center;padding:2.5px 0 2px;letter-spacing:.04em;}
+.cal-mon{background:var(--hdr-bg);color:var(--on-primary);font-size:8px;font-weight:700;text-align:center;padding:2.5px 0 2px;letter-spacing:.04em;}
 .cal-day{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink);}
 
 /* Form */
@@ -200,7 +204,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;}
 
 /* Print stylesheet (browser print of the main screen) */
 @media print{
-  :root{--bg:#fff;--card:#fff;--ink:#000;--sub:#333;--muted:#666;--line:#ddd;--field:#fff;--field-line:#ccc;--primary:#1f3f7a;--on-primary:#fff;--tint:#eef2fb;--tint-ink:#1f3f7a;--ok:#0e7a53;--ok-bg:#e6f5ee;--err:#b3261e;--err-bg:#fdeceb;--shadow:none;}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--sub:#333;--muted:#666;--line:#ddd;--field:#fff;--field-line:#ccc;--primary:#0a8537;--on-primary:#fff;--tint:#e6f4ea;--tint-ink:#086a2c;--ok:#0e7a53;--ok-bg:#e6f5ee;--err:#b3261e;--err-bg:#fdeceb;--shadow:none;}
   body{padding:0!important;}
   .hdr,.bar,.modal-overlay,#histCard,#dataCard,.btn-save{display:none!important;}
   .wrap{padding:0!important;max-width:100%!important;}
@@ -802,17 +806,17 @@ function printDayDetail(){
   <style>
     *{box-sizing:border-box;margin:0;padding:0;}
     body{font-family:Arial,sans-serif;padding:24px;color:#111;}
-    .hdr{border-bottom:3px solid #1e3a8a;padding-bottom:10px;margin-bottom:16px;}
-    h2{font-size:18px;color:#1e3a8a;}
+    .hdr{border-bottom:3px solid #5a4148;padding-bottom:10px;margin-bottom:16px;}
+    h2{font-size:18px;color:#5a4148;}
     .sub{font-size:12px;color:#555;margin-top:2px;}
-    .sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a8a;border-bottom:1px solid #d1d5db;padding:10px 0 4px;margin-top:14px;}
+    .sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a4148;border-bottom:1px solid #d1d5db;padding:10px 0 4px;margin-top:14px;}
     table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
     td{padding:7px 10px;border-bottom:1px solid #f0f0f0;color:#333;}
-    .hi{background:#eff6ff;font-weight:700;}
-    .hi td{color:#1e3a8a;}
-    .hi td:last-child{font-size:15px;color:#1d4ed8;}
-    .total-row td{font-weight:700;font-size:14px;border-top:2px solid #1e3a8a;border-bottom:none;color:#1e3a8a;}
-    .total-row td:last-child{color:#1d4ed8;font-size:16px;}
+    .hi{background:#e6f4ea;font-weight:700;}
+    .hi td{color:#5a4148;}
+    .hi td:last-child{font-size:15px;color:#15803d;}
+    .total-row td{font-weight:700;font-size:14px;border-top:2px solid #5a4148;border-bottom:none;color:#5a4148;}
+    .total-row td:last-child{color:#15803d;font-size:16px;}
     .footer{margin-top:20px;font-size:10px;color:#aaa;text-align:center;}
     @media print{body{padding:12px;}}
   </style></head><body>
@@ -864,7 +868,7 @@ async function printHistory(){
         const d=key.replace(STORE_PREFIX,'');
         const dayName=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'});
         const dd=d.split('-').reverse().join('/');
-        rows+=`<tr style="${rowNum%2===0?'background:#f5f7fb':''}">
+        rows+=`<tr style="${rowNum%2===0?'background:#f6f2ee':''}">
           <td>${dd}</td><td>${dayName}</td>
           <td style="text-align:right;">$${val.toFixed(2)}</td>
           <td style="text-align:right;">$${runMTD.toFixed(2)}</td>
@@ -875,16 +879,16 @@ async function printHistory(){
     <style>
       *{box-sizing:border-box;margin:0;padding:0;}
       body{font-family:Arial,sans-serif;padding:24px;color:#111;}
-      .header{border-bottom:3px solid #1e3a8a;padding-bottom:12px;margin-bottom:16px;}
-      h2{font-size:20px;color:#1e3a8a;margin-bottom:2px;}
+      .header{border-bottom:3px solid #5a4148;padding-bottom:12px;margin-bottom:16px;}
+      h2{font-size:20px;color:#5a4148;margin-bottom:2px;}
       .sub{font-size:12px;color:#555;}
       table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
-      th{background:#1e3a8a;color:#fff;padding:10px 12px;text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
+      th{background:#5a4148;color:#fff;padding:10px 12px;text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
       th:nth-child(3),th:nth-child(4){text-align:right;}
       td{padding:9px 12px;border-bottom:1px solid #e5e7eb;color:#333;}
       td:nth-child(3),td:nth-child(4){text-align:right;font-weight:500;}
-      tfoot tr td{border-top:2px solid #1e3a8a;border-bottom:none;font-weight:700;font-size:14px;padding-top:12px;color:#1e3a8a;}
-      tfoot td:last-child{font-size:17px;color:#1d4ed8;}
+      tfoot tr td{border-top:2px solid #5a4148;border-bottom:none;font-weight:700;font-size:14px;padding-top:12px;color:#5a4148;}
+      tfoot td:last-child{font-size:17px;color:#15803d;}
       .footer{margin-top:20px;font-size:10px;color:#aaa;text-align:center;}
       @media print{body{padding:12px;} .no-print{display:none;}}
     </style></head><body>
